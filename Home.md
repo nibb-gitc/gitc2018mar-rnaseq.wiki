@@ -46,12 +46,12 @@
 
 ### UNIX/R 入門
 
-  * [NIBB GI トレーニングコース 2018春 準備編](https://github.com/nibb-unix/gitc2017a-unixr/wiki)
+  * [NIBB GI トレーニングコース 2018春 準備編]?
 
 UNIX 環境の構築に関する資料
 
-  * [Mac UNIX環境構築ガイド](?)
-  * [Windows UNIX環境構築ガイド](?)
+  * [Mac UNIX環境構築ガイド]?
+  * [Windows UNIX環境構築ガイド]?
 
 ### Web links
 
