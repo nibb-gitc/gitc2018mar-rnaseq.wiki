@@ -68,7 +68,7 @@ NGS Informatics
 
 R
 * [R home] (http://cran.r-project.org/)
-* [R japanese Wiki] (http://www.okada.jp.org/RWiki/)
+* [R japanese Wiki] (http://www.okadajp.org/RWiki/)
 * [Bioconductor] (http://www.bioconductor.org/)
     * [edgeR] (http://www.bioconductor.org/packages/release/bioc/html/edgeR.html/)
 
