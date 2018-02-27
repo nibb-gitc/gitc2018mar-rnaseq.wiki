@@ -74,7 +74,7 @@ R
 
 Programing
 * [BioRuby] (http://bioruby.open-bio.org/)
-* [BioPerl] (http://www.bioperl.org/wiki/Main_Page)
+* [BioPerl] (http://bioperl.org)
 * [BioPython] (http://biopython.org/wiki/Main_Page)
 
 Gene Ontolofy
