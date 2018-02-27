@@ -62,7 +62,7 @@ NGS Informatics
 * [eXpress] (http://bio.math.berkeley.edu/eXpress/overview.html)
 * [tophat2] (https://ccb.jhu.edu/software/tophat/index.shtml)
 * [cufflinks] (http://cole-trapnell-lab.github.io/cufflinks/)
-* [bedtools] (http://code.google.com/p/bedtools/)
+* [bedtools] (https://github.com/arq5x/bedtools2)
 * [IGV] (http://www.broadinstitute.org/software/igv/)
 * [JBrowse] (http://jbrowse.org/)
 
