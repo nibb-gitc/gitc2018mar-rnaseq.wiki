@@ -12,6 +12,9 @@
 
 * [[宿題|homework]] 
 
+## 日程
+
+coming soon
 
 ## 講義資料 & 演習課題
 
