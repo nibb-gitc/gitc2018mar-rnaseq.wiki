@@ -56,7 +56,7 @@ UNIX 環境の構築に関する資料
 ### Web links
 
 NGS Informatics
-* [samtools] (http://samtools.sourceforge.net/)
+* [samtools] (http://www.htslib.org)
 * [bowtie2] (http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
 * [RSEM] (http://deweylab.biostat.wisc.edu/rsem/)
 * [eXpress] (http://bio.math.berkeley.edu/eXpress/overview.html)
