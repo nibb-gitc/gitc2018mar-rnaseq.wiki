@@ -14,7 +14,7 @@
 
 ## 日程
 
-coming soon
+* [[program|program]]
 
 ## 講義資料 & 演習課題
 
