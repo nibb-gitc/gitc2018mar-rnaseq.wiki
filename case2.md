@@ -121,40 +121,21 @@ IGV で可視化。
 ## Counting with StringTie
 
 ```
-$ cufflinks -o 2D_rep1 -G genes_chr4.gtf accepted_hits.bam
+$ stringtie -e -B -p 4 -G genes.gtf -o stringtie_count/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
+$ stringtie -e -B -p 4 -G genes.gtf -o stringtie_count/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
+$ stringtie -e -B -p 4 -G genes.gtf -o stringtie_count/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
+$ stringtie -e -B -p 4 -G genes.gtf -o stringtie_count/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
+$ stringtie -e -B -p 4 -G genes.gtf -o stringtie_count/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
+$ stringtie -e -B -p 4 -G genes.gtf -o stringtie_count/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
 ```
-* tophatと同じフォルダーに出力させておくのが良いだろう。
 
-less コマンドで確認
+less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtfの中身を確認しておく。
 
-```
--rw-r--r--   1 kyamaguc  staff   3761633  3  2 17:14 accepted_hits.bam
--rw-r--r--   1 kyamaguc  staff       557  3  2 17:14 align_summary.txt
--rw-r--r--   1 kyamaguc  staff      5372  3  2 17:14 deletions.bed
--rw-r--r--   1 kyamaguc  staff    422318  3  2 17:24 genes.fpkm_tracking
--rw-r--r--   1 kyamaguc  staff      2850  3  2 17:14 insertions.bed
--rw-r--r--   1 kyamaguc  staff    577476  3  2 17:24 isoforms.fpkm_tracking
--rw-r--r--   1 kyamaguc  staff    407733  3  2 17:14 junctions.bed
-drwxr-xr-x  30 kyamaguc  staff      1020  3  2 17:14 logs
--rw-r--r--   1 kyamaguc  staff       176  3  2 17:12 prep_reads.info
--rw-r--r--   1 kyamaguc  staff         0  3  2 17:24 skipped.gtf
--rw-r--r--   1 kyamaguc  staff   8075446  3  2 17:24 transcripts.gtf
--rw-r--r--   1 kyamaguc  staff  33862783  3  2 17:14 unmapped.bam
-```
-新たにgenges.fpkm_tracking, isoforms.fpkm_trackingなどのファイルができている。
 
-これらを他（2D_rep1, 2D_rep2, 2D_rep3, 2D2L_rep1, 2D2L_rep2, 2D2L_rep3）を含めて、全6sampleに関して行う。
+## Build count matrix
 
-## Run cuffmerge
-mergeするgtfファイルリストassemble.txtを作成する。以下を参考に自分のマシンに対応したパスで指定
-```
-~/top_cuff/2D_rep1/transcripts.gtf
-~/top_cuff/2D_rep2/transcripts.gtf
-~/top_cuff/2D_rep3/transcripts.gtf
-~/top_cuff/2D2L_rep1/transcripts.gtf
-~/top_cuff/2D2L_rep2/transcripts.gtf
-~/top_cuff/2D2L_rep3/transcripts.gtf
-```
+prepDE.py を使う。(stringtie開発者がedgeR / DEseq2用に提供)
+
 
 cuffmergeを実行
 ```
