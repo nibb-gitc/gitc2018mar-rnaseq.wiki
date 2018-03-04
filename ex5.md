@@ -144,14 +144,13 @@ edgeRに組み込まれている''decideTestDGE''関数も便利。
 
 ```R
 > summary(decideTestsDGE(de.tagwise, p.value=0.05))
-   [,1] 
--1    49
-0  25903
-1    269
+         M+H
+Down      65
+NotSig 25870
+Up       286
 ```
 
-dumpしたタブ区切りテキストをMS Excelで読み込んで、フィルタ機能やソート機能を駆使してデータを探索するのも良いだろう。
-
+dumpしたタブ区切りテキストをMS Excelで読み込んで、フィルタ機能やソート機能を使ってデータを探索するのも良いだろう。
 
 ### Links
 
