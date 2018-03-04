@@ -12,7 +12,7 @@ Input reads
 
 (ファイルは、~/data/KY/genome_base/　にある)
 
-* condition Dark, rep#1:　2D_rep1_R1.fastq, 2D_rep1_R2.fastq
+* condition Dark, rep#1:　2D_rep1_R1.fastq, 2D_rep1_R2.fastq [R1: Read1 (Fwd); R2: Read2 (Rev) 以下同様]
 * condition Dark, rep#2:　2D_rep2_R1.fastq, 2D_rep2_R2.fastq
 * condition Dark, rep#3: 2D_rep3_R1.fastq, 2D_rep3_R2.fastq
 * condition Light, rep#1: 2D2L_rep1_R1.fastq, 2D2L_rep1_R2.fastq
