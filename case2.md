@@ -62,49 +62,30 @@ hisat2-build genome.fa genome
 ### Run hisat2
 
 
-
-2D_rep1_R1.fastq
-
-2D_rep1_R2.fastq
-
 ```
-$ tophat -p 4 -G genes_chr4.gtf  -o 2D_rep1 genome_chr4 2D_rep1_R1.fastq 2D_rep1_R2.fastq
+$ hisat2 -p 4 --dta -x genome -1 2D_rep1_R1.fastq -2 2D_rep1_R2.fastq -S 2D_rep1.sam
+```
+
+他の５つも同様に。
+
+$ hisat2 -p 4 --dta -x genome -1 2D_rep2_R1.fastq -2 2D_rep2_R2.fastq -S 2D_rep2.sam
+$ hisat2 -p 4 --dta -x genome -1 2D_rep3_R1.fastq -2 2D_rep3_R2.fastq -S 2D_rep3.sam
+$ hisat2 -p 4 --dta -x genome -1 2D2L_rep1_R1.fastq -2 2D2L_rep1_R2.fastq -S 2D2L_rep1.sam
+$ hisat2 -p 4 --dta -x genome -1 2D2L_rep2_R1.fastq -2 2D2L_rep2_R2.fastq -S 2D2L_rep2.sam
+$ hisat2 -p 4 --dta -x genome -1 2D2L_rep3_R1.fastq -2 2D2L_rep3_R2.fastq -S 2D2L_rep3.sam
 ```
 
 *-p は使うCPU coreを指定するオプション。使用するコンピュータのスペックに合わせて。
-* オススメ： --transcriptome-index　オプションは指定した方が良い。初回に作製したbowtie2 indexが2回目以降使い回せる。複数ライブラリを解析する際は大幅に時間の節約になる。
-* 今回はpaired-endのデータを用いるが、single readでの解析もできる。
-
-同様に他のもの計６サンプルをマッピング。
-
 
 ## Inspect Results
 
+hisat2実行時にmapping rateがレポートされる。これは記録しておくとよい。
 
-計算が終わったら、どのようなファイルが生成されたか確認する。
-
-```
-$ ls -l C1_tophat_out/
-
-
-$ $ ls -la 2D_1
-total 92072
--rw-r--r--   1 kyamaguc  staff   3761633  3  2 17:14 accepted_hits.bam
--rw-r--r--   1 kyamaguc  staff       557  3  2 17:14 align_summary.txt
--rw-r--r--   1 kyamaguc  staff      5372  3  2 17:14 deletions.bed
--rw-r--r--   1 kyamaguc  staff      2850  3  2 17:14 insertions.bed
--rw-r--r--   1 kyamaguc  staff    407733  3  2 17:14 junctions.bed
-drwxr-xr-x  30 kyamaguc  staff      1020  3  2 17:14 logs
--rw-r--r--   1 kyamaguc  staff       176  3  2 17:12 prep_reads.info
--rw-r--r--   1 kyamaguc  staff  33862783  3  2 17:14 unmapped.bam
-```
-
-prep_reads.infoやalign_summary.txtの中身を''less''で確認しよう。
-
-accepted_hits.bam がアライメント結果だ。中身を''samtools''で確認しよう。
+## Convert SAM to BAM
 
 ```
-$ samtools view 2D_1/accepted_hits.bam |less
+samtools sort -@4 -o 2D_rep1.sorted.bam  2D_rep1.sam
+samtools index 2D_rep1.sorted.bam
 ```
 
 ### IGV
