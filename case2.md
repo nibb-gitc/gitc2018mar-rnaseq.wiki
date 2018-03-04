@@ -105,35 +105,20 @@ done
 
 ### IGV
 
-IGV で可視化しよう。
-
-IGVでbamファイルを読むためには、インデクシングをしなければいけない。sort => indexing の段階をふむ。
-
-```
-$ samtools sort accepted_hits.bam accepted_hits.sorted
-# => accepted_hits.sorted.bam ができる
-$ samtools index accepted_hits.sorted.bam
-# => accepted_hits.sorted.bam.bai ができる
-```
+IGV で可視化。
 
 1. IGVを立上げる。
 
-2. 左上のプルダウンメニューからA.thaliana(TAIR10)を選ぶ。
+2. 左上のプルダウンメニューから ? を選ぶ。<ゲノムを作成する必要あり？＞
 
-3.メニュー　File > Load from File ... => accepted_hits.sorted.bam を選択
+3.メニュー　File > Load from File ... => ? を選択
 
-4. 第４染色体の適当な場所を指定し、適当にズームアップする。
+4. 適当にズームアップする。
 
-<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000661.png" width="320">
-
-X:1.14kb 近辺
-
-### Statistics
-
-マップ率（インプットのリードの何％がリファレンスにマップされたか）を調べよう。
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000661.png" width="320"> ＜山口さん、見栄えの良いところのスクリーンショットとってください。＞
 
 
-## Run cufflinks
+## Counting with StringTie
 
 ```
 $ cufflinks -o 2D_rep1 -G genes_chr4.gtf accepted_hits.bam
