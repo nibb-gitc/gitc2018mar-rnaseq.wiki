@@ -129,46 +129,57 @@ $ stringtie -e -B -p 4 -G genes.gtf -o stringtie_count/2D2L_rep2/2D2L_rep2.gtf 2
 $ stringtie -e -B -p 4 -G genes.gtf -o stringtie_count/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
 ```
 
-less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtfの中身を確認しておく。
+less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtf 等gtfの中身を確認しておく。
 
 
 ## Build count matrix
 
 prepDE.py を使う。(stringtie開発者がedgeR / DEseq2用に提供)
 
-
-cuffmergeを実行
 ```
-$ cuffmerge -p 4 -s genome.fa -g genes_chr4.gtf assemblies.txt
+$ python prepDE.py -i stringtie_count
 ```
-*genome.fa, genes.gtfはパスを指定すること
-
-merged_asmフォルダー下にmerged.gtfファイルが作成された。
+Results => transcript_count_matrix.csv, gene_count_matrix.csv
 
 less コマンドで確認
 
-## Run cuffdiff
-merged.gtfに記載されたリストを元に集計させる。
+
+## DEG test using edgeR
+```R
+> dat <- read.csv("gene_count_matrix.csv", row.names=1)
+> head(dat)
+          X2D2L_rep1 X2D2L_rep2 X2D2L_rep3 X2D_rep1 X2D_rep2 X2D_rep3
+AT4G22890        296        204        204       20       22       17
+AT1G38440          0          0          0        0        0        0
+AT3G27910          0          0          0        0        0        0
+AT1G06620          3          0          6        0        3        4
+AT5G54067          0          0          0        0        0        0
+AT2G34630         52         13         10        9        0        3
+
+group <- c(rep("2D2L", 3), rep("2D", 3))
+D <- DGEList(dat, group=group)
+D <- calcNormFactors(D)
+D <- estimateCommonDisp(D)
+D <- estimateTagwiseDisp(D)
+
+> de.2D.vs.2D2L <- exactTest(D, pair=c("2D", "2D2L"))
+> topTags(de.2D.vs.2D2L)
+Comparison of groups:  2D2L-2D
+               logFC    logCPM        PValue           FDR
+AT2G34430  10.407862 10.708836 2.722476e-110 9.148063e-106
+AT5G54190 -12.947382  9.462160 7.242338e-103  1.216785e-98
+AT3G01500   4.707974 11.032867  9.737231e-98  1.090635e-93
+AT2G38530  -5.485669 11.601129  1.773318e-97  1.489675e-93
+AT5G54770   6.869227 10.780624  3.379061e-91  2.270864e-87
+AT3G21720  -6.540733 11.652207  7.167374e-88  4.013968e-84
+AT3G54890   5.097595 11.400061  2.520161e-86  1.209749e-82
+AT1G73120 -11.504585  8.026029  3.565484e-80  1.497592e-76
+AT4G14130  -6.562635  9.461145  3.723257e-79  1.390099e-75
+AT2G05070   5.396477  9.093835  2.557098e-77  8.592362e-74
+
+> tmp <- topTags(de.2D.vs.2D2L, n=nrow(de.2D.vs.2D2L))
+> write.table(tmp$table, "de.2D.vs.2D2L.txt", sep="\t", quote=F)
 ```
-cuffdiff -p 4 merged.gtf -o 2D_vs_2D2L \
-~/top_cuff/2D_rep1/accepted_hits.bam,~/top_cuff/2D_rep2/accepted_hits.bam,~/top_cuff/2D_rep3/accepted_hits.bam \
-~/top_cuff/2D2L_rep1/accepted_hits.bam,~/top_cuff/2D2L_rep2/accepted_hits.bam,~/top_cuff/2D2L_rep3/accepted_hits.bam
-```
-
-2D_vs_2D2L ディレクトリに結果が出力されるので確認してみよう。
-
-（始めにあるGTFの記載に基づく解析なら、Run cufflinks, Run cuffmergeの部分はやる必要はない。）
-
-
-## Explore the results
-
-gene level での発現変動に興味があるので、見るべき結果ファイルは、
-
-* gene_exp.diff
-* genes.fpkm_tracking
-
-tab区切りテキストなので、Excelに読み込ませることが可能。中身を確認しよう。
-Excelのソート機能、フィルター機能を活用しよう。
 
 ### Q: How many genes are differentially expressed?
 
