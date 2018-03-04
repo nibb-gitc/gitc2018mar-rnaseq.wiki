@@ -181,93 +181,27 @@ AT2G05070   5.396477  9.093835  2.557098e-77  8.592362e-74
 > write.table(tmp$table, "de.2D.vs.2D2L.txt", sep="\t", quote=F)
 ```
 
-### Q: How many genes are differentially expressed?
+## 発展問題
 
-<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000662.png" width="320">
+### Q: How many genes are deferentially expressed?
 
 ### Q: Scatter plot やMA plotを書いてみよう
 
-### Q: テキスト後半　p.34を参考にスクリプトを用いてデータ抽出しよう
 
 
 
-##おまけ
 
-今回のトレーニングコースはシェルスクリプトにはほとんど触れなかったが、以下参考として挙げておく。
-### Q: 解析の自動化
 
-解析をできる限り自動化できるよう、シェルスクリプトを考えよう。
-
-例）正規表現を用いたsed等を活用することでファイル名を取り出すことができる。以下のスクリプトで実行フォルダー内にあるfastqのpaired endのデータをcutadapt -> tophat -> cufflinksの順で解析できる。繰り返し作業となる部分はこのように進め、over nightで実行すれば良い。
-
-~~~
-UNIV_ADAPTER_COMP=AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCCGTATCATT
-IDX_CONS=AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC
-QV=30
-O=7
-MINCUT=50
-
-NCPU=8
-GTF=/home/kyamaguc/my_ref/Arabidopsis_thaliana/Ensembl/TAIR10/Annotation/Genes/genes.gtf
-BOWTIE2INDEX=/home/kyamaguc/my_ref/Arabidopsis_thaliana/Ensembl/TAIR10/Sequence/Bowtie2Index/genome
-FASTA=/home/kyamaguc/my_ref/Arabidopsis_thaliana/Ensembl/TAIR10/Sequence/Bowtie2Index/genome.fa
-
-for j in *_R1.fastq
-
-do
-
-k=`echo $j|sed -e 's/_R1.*//'`
-
-INPUT1=$k\_R1.fastq
-INPUT2=$k\_R2.fastq
-
-OUTPUT1=$INPUT1\.clnq_$QV\_$O\_$MINCUT.fastq
-OUTPUT2=$INPUT2\.clnq_$QV\_$O\_$MINCUT.fastq
-
-cutadapt \
--q $QV \
--O $O \
--a $IDX_CONS \
--A $UNIV_ADAPTER_COMP \
---minimum-length $MINCUT \
--o $OUTPUT1 \
--p $OUTPUT2 \
-$INPUT1 \
-$INPUT2
-
-SEQ1=$INPUT1\.clnq_$QV\_$O\_$MINCUT.fastq
-SEQ2=$INPUT2\.clnq_$QV\_$O\_$MINCUT.fastq
-OUT=$k
-
-tophat \
--p $NCPU \
--G $GTF \
--o $OUT \
-$BOWTIE2INDEX \
-$SEQ1 \
-$SEQ2
-
-cufflinks \
--p $NCPU \
--o $OUT \
--G $GTF \
--b $FASTA \
--u \
-$k/accepted_hits.bam
-
-done
-~~~
 
 
 
 ## Links
 
-* http://tophat.cbcb.umd.edu/ |TopHat
-* http://cufflinks.cbcb.umd.edu/ |CuffLinks
+(hisat2, stringtie, edgeR の公式ホームページ)
 
 ## Notes
 
-参考
+論文情報
 
-Trapnell, C. et al. Differential gene and transcript expression analysis of RNA-seq experiments with TopHat and Cufflinks. Nat Protoc 7, 562–578 (2012).
+
 
