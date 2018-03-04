@@ -57,14 +57,14 @@ $ ln -s ../data/EX/prac1/IlluminaReads/D1_R1.fastq
 ## Run Trinity
 
 ```
-~/bio/apps/Trinity-v2.6.5/Trinity --seqType fq --single L1_R1.fastq,D1_R1.fastq --CPU 4 --max_memory 10G
+Trinity --seqType fq --single L1_R1.fastq,D1_R1.fastq --CPU 4 --max_memory 10G > run_trinitity.log 2>&1
 ```
 
 * --CPU, --max_memory は実行するコンピュータの環境によって変更する。--CPUの引数の値を増やせば、計算に使うCPUが増え計算時間は短縮できる。ただし、今回の演習では、多数の受講生が同時に解析するので、決して4以上には増やさない事。ちなみにこの条件で、計算に約1時間かかる。
 
 Result: trinity_out_dir ディレクトリ以下。"Trinity.fasta" が最終的なアセンブル結果。
 
-標準出力とエラー出力 は　run_trinitity.log　に出力される。実行中に左記ログファイルの記録を追いかけながら見る為には tail -f を使う。
+上のコマンドでは、標準出力とエラー出力をまとめて　run_trinitity.log　に保存するように指定している。(> run_trinitity.log 2>&1 の部分)。実行中に左記ログファイルの記録を追いかけながら見る為には tail -f を使う。
 ```
 $ tail -f run_trinitity.log
 ```
