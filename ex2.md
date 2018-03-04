@@ -30,7 +30,7 @@ ex2 ディレクトリをつくり、以下の解析はその下で作業しよ�
 
 ''less'' などのコマンドで、 シーケンスファイル（IlluminaReads1.fq）の内容を確認する。
 
-注）本番の解析では、リード数の確認、フォーマットの確認、クオリティの確認などを行う。必要であればアダプター配列の除去、低クオリティ部位のトリムも行う。
+注）本番の解析では、リード数の確認、フォーマットの確認、クオリティの確認などを行う。必要であればアダプター配列の除去、低クオリティ部位のトリムも行う。ここでは、IlluminaReads1.fq をそのまま使う。
 
 ### Reference sequence and annotation files
 
@@ -41,11 +41,11 @@ ex2 ディレクトリをつくり、以下の解析はその下で作業しよ�
   $ bowtie2-build reference.fasta  output_basename
 
 * reference.fasta : referenceのfastaファイル。今回の場合は minimouse_mRNA.fa（のパス）
-* output_basename : 生成されるインデックスファイル群のbase name。
+* output_basename : 生成するインデックスファイル群のbase nameを指定する。好きなbase nameを指定して良い。
 
 たとえば
 ```
-bowtie2-build Data/RefSeq.MM9.cds.nr.fasta myref
+bowtie2-build minimouse_mRNA.fa myref
 ```
 を実行すると、
 ```
@@ -67,7 +67,7 @@ Usage:
 bowtie2には様々なオプションがあるが今回は最低限のオプションだけを設定して実行する。どのようなオプションが利用可能かは、''bowtie2 -h'' で確認できる。また開発者ホームページに詳細な解説がある。本番の解析では、適切なオプションを適切なパラメータで実行しなければいけない。実際は、いくつかパラメータを振って試行錯誤することになる。
 
 ```
-$  bowtie2 -p 4 -x RefSeq.MM9.cds.nr -U mouse_200k.left.fq -S out.sam
+bowtie2 -p 4 -x myref -U IlluminaReads1.fq -S out.sam
 ```
 
 * out.sam がマッピング結果 SAM format
