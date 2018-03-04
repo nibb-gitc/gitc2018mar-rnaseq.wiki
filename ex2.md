@@ -36,7 +36,9 @@ ex2 ディレクトリをつくり、以下の解析はその下で作業しよ�
 
 ''minimouse_mRNA.fa'' の内容をless などで確認する。
 
-## Create index of reference
+## Mapping
+
+### Create index of reference
 
   $ bowtie2-build reference.fasta  output_basename
 
@@ -55,7 +57,7 @@ myref.3.bt2  myref.rev.2.bt2
 ```
 の6つのファイルができる。
 
-## Run Bowtie2
+### Run Bowtie2
 
 bowtie2でマッピングしよう。
 
@@ -67,11 +69,12 @@ Usage:
 bowtie2には様々なオプションがあるが今回は最低限のオプションだけを設定して実行する。どのようなオプションが利用可能かは、''bowtie2 -h'' で確認できる。また開発者ホームページに詳細な解説がある。本番の解析では、適切なオプションを適切なパラメータで実行しなければいけない。実際は、いくつかパラメータを振って試行錯誤することになる。
 
 ```
-bowtie2 -p 4 -x myref -U IlluminaReads1.fq -S out.sam
+bowtie2 -a -p 4 -x myref -U IlluminaReads1.fq -S out.sam
 ```
 
 * out.sam がマッピング結果 SAM format
 * -p は使うCPUコア数。使用するコンピュータにあわせて設定する。
+* [重要]-a はマルチマップを許し、それらを全て出力するオプション。この後eXpressでマルチマップを考慮した最尤法によるcount estimationを行うため、必須のオプション。
 
 コマンドを実行するとしばらくして、
 
@@ -86,11 +89,17 @@ bowtie2 -p 4 -x myref -U IlluminaReads1.fq -S out.sam
 
 のようなレポートが表示されて終了する。マッピング率など有用な情報なので、テキストファイルにコピー＆ペーストして保存しておくと良い。
 
-## Inspect Results
+### Inspect mapping results
 
 計算が終わったら、どのようなファイルが生成されたか確認する。 (''ls -l''など)
 
-out.sam の内容を確認しよう (''less, head, tail''など).最初の約2万行はヘッダで、アライメントはそのあとに続く。
+out.sam の内容を確認しよう (''less, samtools''など).最初の約2万行はヘッダで、アライメントはそのあとに続く。
+
+(example)
+```
+samtools view out.sam  |less -S
+```
+
 
 ## SAM to BAM
 
@@ -98,21 +107,21 @@ mapping結果を可視化したりカウントしたり、様々な下流解析�
 
 ```
 $ samtools view -bS out.sam > out.bam
-$ samtools sort out.bam out.sorted
+$ samtools sort -o out.sorted.bam out.bam
 # => out.sorted.bam が生成される
 $ samtools index out.sorted.bam
 # => out.sorted.bam.bai が生成される
 ```
 
 
-## (optional) Count by transcript
+## Count estimation
 
-samtoolsを使って、transcriptごとにカウントする簡易な方法を紹介する。
-
-amtoolsのサブコマンド idxstats　は　reference sequenceのエントリー毎にマップされたリード数を集計する。今回は各シークエンスエントリーが各トランスクリプトに相当するので、これを利用するとtranscriptごとのカウント情報が得られる。
+eXpressを使って、transcriptごとにカウント
 
 ```
-$ samtools idxstats out.sorted.bam
+$ express -o express_outputs minimouse_mRNA.fa out.sam
 ```
+(今回は練習のために、インプットのリード数を減らしているため、" WARNING: Not enough fragments" の警告が出るが、気にしない。)
 
+results.xprs が結果ファイル。中身を確認しよう。
 
