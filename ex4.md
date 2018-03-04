@@ -35,7 +35,7 @@ plot(A, M)
 plotのオプションを変更し、見栄えをよくする。
 
 ```R
-plot(A, M, pch=16, cex=0.4, ylim=c(-8,8))
+plot(A, M, pch=16, cex=0.4, ylim=c(-8,8), main="MA plot (m1 vs m2)")
 ```
 
 発展：MA plotに、発現比が1, 2, 1/2 を示す線分を追加する。
@@ -47,3 +47,5 @@ abline(h=log2(1/2), col="red", lty=2)
 abline(h=0, col="blue", lty=2)
 ```
 <img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/150905-maplot.jpg" width="400">
+
+（練習）上の練習ではm1 vs m2 の比較のMAプロットを描画した。次にm1 vs h1 の比較をしてみよう。m1 vs m2 はbiological replicateであり、m1 vs h1 はコントロール実験とバクテリア接種実験の比較なので、後者の方がバラツキが大きいはずである。MAプロットでその差を確認しよう。
