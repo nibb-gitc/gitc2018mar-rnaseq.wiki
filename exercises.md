@@ -1,10 +1,10 @@
 ## 練習問題
 
 * [[ex8]] -- NGS基礎復習問題集
-* [[ex1]] -- genome-based mapping using tophat
-* [[ex2]] -- transcript-based mapping using bowtie2
 * [[ex3]] -- data import and visualization
 * [[ex4]] -- MA plot
+* [[ex2]] -- Transcript-based RNA-seq pipeline (mapping and counting)
+* [[ex1]] -- Genome-based RNA-seq pipeline (mapping and counting)
 * [[ex5]] -- edgeR (classic)
 * [[ex12]] -- edgeR (linear model)
 * [[ex6]] -- clustering and PCA
