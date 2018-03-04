@@ -8,7 +8,7 @@
 * [[ex5]] -- edgeR (classic)
 * [[ex12]] -- edgeR (linear model)
 * [[ex6]] -- clustering and PCA
-* [[ex9]] -- (opt) Trinityによる de novo assembly
+* [[ex9]] -- (advanced) Trinityによる de novo assembly
 * [[ex10]] -- Gene set analysis
 * [[ex11]] -- ErmineJ tutorial
 
