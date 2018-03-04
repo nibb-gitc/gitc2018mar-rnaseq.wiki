@@ -89,6 +89,20 @@ samtools sort -@4 -o 2D_rep1.sorted.bam  2D_rep1.sam
 samtools index 2D_rep1.sorted.bam
 ```
 
+他の５つも同様。ちなみに、シェルスクリプトで６つ自動で処理するには以下のようにする。
+```bash
+for f in *sam
+do 
+  samtools sort -o `basename $f .sam`.sorted.bam $f
+done
+
+for f in *bam
+do
+  samtools index $f
+done
+```
+
+
 ### IGV
 
 IGV で可視化しよう。
