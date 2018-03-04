@@ -1,74 +1,65 @@
 # ex9: de novo RNA-seq assembly using Trinity
 
-Trinity でRNA-seq readsをde novo assembling. 実戦演習２ [[case2]] でも使っているシーケンスデータを使って演習する。L1_R1.fastq　と　D1_R1.fastq　のRNA-seq reads をde novo アセンブルする。データの中身の説明については実戦演習２ [[case2]] のwiki pageを参照の事。
+Trinity でRNA-seq readsをde novo assembling. 実戦演習1 [[case1]] でも使っているシーケンスデータを使って演習する。L1_R1.fastq　と　D1_R1.fastq　のRNA-seq reads をde novo アセンブルする。データの中身の説明については実戦演習２ [[case1]] のwiki pageを参照の事。
 
 TrinityはLinux上でのみ動作するので、本練習では、基生研のLinuxクラスターコンピュータシステムである、bias4にログインして練習する。
 
 ## Set up
 
 ### Software
+
 本解析に必要なソフトウェアは以下の通り。すべてbias4にインストール済みである。
+
 * Trinity (インストール場所：/bio/package/Trinityrnaseq/2.4.0)
 
-Trinityへのパスを通すために、以下のコマンドを一度だけ実行すること。
+Trinityへのパスを通すために、以下のコマンドを一度だけ実行すること。（bias4ではmoduleという仕組みを使ってTrinityのバージョン管理を行っているため。）
+
 ```
 $ module load Trinityrnaseq/2.4.0
 ```
 
 ### Data
 
-実戦演習2のデータを使う。
+実戦演習1のデータを使う。これらのデータはbias4の各ユーザーのホームディレクトリ直下のdataディレクトリに保存してある。
 
-* ~/data/EX/practice2/D1_R1.fastq
-* ~/data/EX/practice2/L1_R1.fastq
+* ~/data/EX/prac1/IlluminaReads/D1_R1.fastq
+* ~/data/EX/prac1/IlluminaReads/L1_R1.fastq
 
 ### 準備
 
 TrinityはLinux上でのみ動作するので、本練習では、基生研のLinuxクラスターコンピュータシステムである「bias4」にログインして練習する。
 
-bias4サーバ上に、今回のトレーニングコース受講生用の臨時アカウントを作製してある。
+bias4サーバ上に、今回のトレーニングコース受講生用の臨時アカウントを作製してある。username および passwordは配布用紙を参照の事。
 
-* username: course01
-* password: （配布用紙を参照の事）
+bias4サーバへ ssh ログインする。
 
-gitcのユーザー名でbias4サーバへ ssh ログインする。
-
+(example)
 ```
 $ ssh course01@bias4.nibb.ac.jp
 ```
 
-今回、全員の受講生がひとつのアカウントを共有するので、ファイルが乱立して混乱しないよう、以下のルールで各人専用のディレクトリを作製し、その下で解析を行う事。
+ex9ディレクトリを新しく作成しその下で解析を行おう。
 
-ルール：　~/users 以下に受講生各人が自分のlast nameのディレクトリを作製し、その下で解析を行う。
-
-例、名前が徳川家康の場合、
-
-```
-$ cd users
-$ mkdir tokugawa
-$ cd tokugawa
+```sh
+$mkdir ex9
+$cd ex9
 ```
 
 ### Input readsの準備
 
-自分専用のディレクトリにいる事を確認。
-
-```sh
-$ pwd
-/home/course01/users/tokugawa
-```
-
-L1_R1.fastq　と　D1_R1.fastq　をひとつのファイル（ファイル名：all.fastq）にまとめる。
+扱いやすいよう、L1_R1.fastq　と　D1_R1.fastq　をワーキングディレクトリにコピーもしくはシンボリックリンクしておく。
 
 ```bash
-$ cat ../../data/EX/practice2/IlluminaReads/L1_R1.fastq ../../data/EX/practice2/IlluminaReads/D1_R1.fastq > all.fastq
+$ ln -s ../data/EX/prac1/IlluminaReads/L1_R1.fastq
+$ ln -s ../data/EX/prac1/IlluminaReads/D1_R1.fastq
 ```
 
 ## Run Trinity
 
 ```
-$ Trinity --seqType fq --single all.fastq --CPU 4 --max_memory 10G > run_trinitity.log 2>&1  &
+~/bio/apps/Trinity-v2.6.5/Trinity --seqType fq --single L1_R1.fastq,D1_R1.fastq --CPU 4 --max_memory 10G
 ```
+
 * --CPU, --max_memory は実行するコンピュータの環境によって変更する。--CPUの引数の値を増やせば、計算に使うCPUが増え計算時間は短縮できる。ただし、今回の演習では、多数の受講生が同時に解析するので、決して4以上には増やさない事。ちなみにこの条件で、計算に約1時間かかる。
 
 Result: trinity_out_dir ディレクトリ以下。"Trinity.fasta" が最終的なアセンブル結果。
