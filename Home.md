@@ -68,6 +68,8 @@ NGS Informatics
 * [bedtools] (https://github.com/arq5x/bedtools2)
 * [IGV] (http://www.broadinstitute.org/software/igv/)
 * [JBrowse] (http://jbrowse.org/)
+* [HISAT2] (https://ccb.jhu.edu/software/hisat2/index.shtml)
+* [StringTie] (http://www.ccb.jhu.edu/software/stringtie/)
 
 R
 * [R home] (http://cran.r-project.org/)
