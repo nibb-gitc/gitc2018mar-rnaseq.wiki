@@ -9,7 +9,7 @@ MA plot は2グループの遺伝子発現を視覚化する便利な散布図�
 * A: intensity average of log intensity = 発現量の相乗平均
   * A = log(sqrt(intensityA * intensityB)) 
 
-''arab2.txt'' のデータでMA plotを書いてみよう。(ex3の手続きによってデータを変数datに読み込み済とする)
+R環境で、''arab2.txt'' のMA plotを書いてみよう。(ex3によってデータを変数datに読み込み済とする)
 
 Q1) m1 vs m2 のMA-plot を書きなさい。
 
