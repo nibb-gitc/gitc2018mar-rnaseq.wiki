@@ -1,6 +1,6 @@
 # Case study 2: Genome-based RNA-Seq pipeline
 
-アラビドプシス(Arabidopsis thaliana)のRNA-seqを行った。ライブラリは2D sample (2days dark conditionで生育させた黄色芽生え)と2D2L sample (その後さらに2days light conditionで生育させた緑化芽生え）でそれぞれsampling duplicateを３つ用意した。シーケンスはpaired-end（インサートの両端を読む）で101bpシークエンスしたものを事前にpre-processing (cutadapt処理済)している。
+アラビドプシス(Arabidopsis thaliana)のRNA-seqを行った。ライブラリは2D sample (2days dark conditionで生育させた黄色芽生え)と2D2L sample (その後さらに2days light conditionで生育させた緑化芽生え）でそれぞれsampling duplicateを３つ用意した。シーケンスはpaired-end（インサートの両端を読む）で76bpシークエンスしたものを事前にpre-processing (cutadapt処理済)している。
 
 これらのdataを用いて、HISAT2 -> StringTie -> edgeR のパイプラインで DEG (differential expressed genes)を明らかにせよ。
 
@@ -30,7 +30,7 @@ Software
 * hisat2 (installed)
 * stringtie (installed)
 * samtools (installed)
-*
+* edgeR (installed)
 
 
 ## Setup
@@ -109,13 +109,12 @@ IGV で可視化。
 
 1. IGVを立上げる。
 
-2. 左上のプルダウンメニューから ? を選ぶ。<ゲノムを作成する必要あり？＞
-
-3.メニュー　Genomes > Load Genome From File...
+2.メニュー　Genomes > Load Genome From File...
 でｇenome.faを選択
 File > Load from File ...
 でgenes.gtfを選択
-File > Load from File ...
+
+3.File > Load from File ...
 で作製した.sort.bamを読み込む
 
 4. 適当にズームアップする。
