@@ -85,7 +85,7 @@ hisat2実行時にmapping rateがレポートされる。これは記録して�
 ## Convert SAM to BAM
 
 ```
-samtools sort -@4 -o 2D_rep1.sorted.bam  2D_rep1.sam
+samtools sort -@ 4 -o 2D_rep1.sorted.bam  2D_rep1.sam
 samtools index 2D_rep1.sorted.bam
 ```
 
