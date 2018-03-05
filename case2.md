@@ -111,7 +111,12 @@ IGV で可視化。
 
 2. 左上のプルダウンメニューから ? を選ぶ。<ゲノムを作成する必要あり？＞
 
-3.メニュー　File > Load from File ... => ? を選択
+3.メニュー　Genomes > Load Genome From File...
+でｇenome.faを選択
+File > Load from File ...
+でgenes.gtfを選択
+File > Load from File ...
+で作製した.sort.bamを読み込む
 
 4. 適当にズームアップする。
 
