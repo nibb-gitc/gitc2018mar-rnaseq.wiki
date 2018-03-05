@@ -141,3 +141,5 @@ $ stringtie -e -B -p 4 -G genes.gtf -o count_4D_rep1.gtf 4D_rep1.sort.bam
 ```
 * -e -Bを付けることで-Gで指定したgtfに記載のgene modelのみカウントし、後継解析に適するカウント情報を記載したgtfファイルが出力される。
 
+count_4D_rep1.gtf が結果ファイル。lessなどを用いて中身を確認しよう。
+
