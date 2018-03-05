@@ -55,11 +55,15 @@ hisat2-build genome.fa genome
 を実行すると、
 ```
 genome.1.ht2
-genome.1.ht2
-genome.1.ht2
-genome.1.ht2
+genome.2.ht2
+genome.3.ht2
+genome.4.ht2
+genome.5.ht2
+genome.6.ht2
+genome.7.ht2
+genome.8.ht2
 ```
-の6つのファイルができる。
+の8つのファイルができる。
 
 ### Run hisat2
 
@@ -67,7 +71,7 @@ hisat2でマッピングしよう。
 
 ```
 Usage: 
-  bowtie2 [options]* -x <bt2-idx> {-1 <m1> -2 <m2> | -U <r>} [-S <sam>]
+  hisat2 [options]* -x <bt2-idx> {-1 <m1> -2 <m2> | -U <r>} [-S <sam>]
 ```
 
 bowtie2には様々なオプションがあるが今回は最低限のオプションだけを設定して実行する。どのようなオプションが利用可能かは、''bowtie2 -h'' で確認できる。また開発者ホームページに詳細な解説がある。本番の解析では、適切なオプションを適切なパラメータで実行しなければいけない。実際は、いくつかパラメータを振って試行錯誤することになる。
