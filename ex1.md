@@ -74,25 +74,34 @@ Usage:
   hisat2 [options]* -x <bt2-idx> {-1 <m1> -2 <m2> | -U <r>} [-S <sam>]
 ```
 
-bowtie2には様々なオプションがあるが今回は最低限のオプションだけを設定して実行する。どのようなオプションが利用可能かは、''bowtie2 -h'' で確認できる。また開発者ホームページに詳細な解説がある。本番の解析では、適切なオプションを適切なパラメータで実行しなければいけない。実際は、いくつかパラメータを振って試行錯誤することになる。
+hisat2には様々なオプションがあるが今回は最低限のオプションだけを設定して実行する。どのようなオプションが利用可能かは、''bowtie2 -h'' で確認できる。また開発者ホームページに詳細な解説がある。本番の解析では、適切なオプションを適切なパラメータで実行しなければいけない。実際は、いくつかパラメータを振って試行錯誤することになる。
 
 ```
-bowtie2 -a -p 4 -x myref -U IlluminaReads1.fq -S out.sam
+hisat2 -p 4 --dta -x genome -1 4D_rep1_R1.fastq -2 4D_rep1_R2.fastq -S 4D_rep1.sam
 ```
 
-* out.sam がマッピング結果 SAM format
+* 4D_rep1.sam がマッピング結果 SAM format
 * -p は使うCPUコア数。使用するコンピュータにあわせて設定する。
-* [重要]-a はマルチマップ（複数リファレンスシーケンスへのマップ）を許し（デフォルトではマルチマップの場合スコアの最も高い１つだけが出力される）、それらを全て出力するオプション。この後eXpressでマルチマップを考慮した最尤法によるcount estimationを行うため、必須のオプション。
 
 コマンドを実行するとしばらくして、
 
 ```
-200000 reads; of these:
-  200000 (100.00%) were unpaired; of these:
-    114740 (57.37%) aligned 0 times
-    68238 (34.12%) aligned exactly 1 time
-    17022 (8.51%) aligned >1 times
-42.63% overall alignment rate
+391510 reads; of these:
+  391510 (100.00%) were paired; of these:
+    13678 (3.49%) aligned concordantly 0 times
+    303880 (77.62%) aligned concordantly exactly 1 time
+    73952 (18.89%) aligned concordantly >1 times
+    ----
+    13678 pairs aligned concordantly 0 times; of these:
+      2810 (20.54%) aligned discordantly 1 time
+    ----
+    10868 pairs aligned 0 times concordantly or discordantly; of these:
+      21736 mates make up the pairs; of these:
+        12548 (57.73%) aligned 0 times
+        6979 (32.11%) aligned exactly 1 time
+        2209 (10.16%) aligned >1 times
+98.40% overall alignment rate
+
 ```
 
 のようなレポートが表示されて終了する。マッピング率など有用な情報なので、テキストファイルにコピー＆ペーストして保存しておくと良い。
@@ -101,7 +110,7 @@ bowtie2 -a -p 4 -x myref -U IlluminaReads1.fq -S out.sam
 
 計算が終わったら、どのようなファイルが生成されたか確認する。 (''ls -l''など)
 
-out.sam の内容を確認しよう (''less, samtools''など).最初の約2万行はヘッダで、アライメントはそのあとに続く。
+4D_rep1.sam の内容を確認しよう (''less, samtools''など).最初の約2万行はヘッダで、アライメントはそのあとに続く。
 
 (example)
 ```
@@ -111,24 +120,24 @@ samtools view out.sam  |less -S
 
 ## SAM to BAM
 
-mapping結果を可視化したりカウントしたり、様々な下流解析を行うために、SAMファイルをsort済のBAMに変換する。そしてインデクシングする。SAM <=> BAM の変換は、NGS解析ではよく行う作業なので必ず身に付けること。
+またmapping結果を可視化したりカウントしたり、様々な下流解析を行うために、SAMファイルをsort済のBAMに変換する。そしてインデクシングする。SAM <=> BAM の変換は、NGS解析ではよく行う作業なので必ず身に付けること。
+
 
 ```
-$ samtools view -bS out.sam > out.bam
-$ samtools sort -o out.sorted.bam out.bam
-# => out.sorted.bam が生成される
-$ samtools index out.sorted.bam
-# => out.sorted.bam.bai が生成される
+$ samtools sort -@ 4 -o 4D_rep1.sorted.bam 4D_rep1.sam
+# => 4D_rep1.sorted.bam が生成される
+$ samtools index 4D_rep1.sorted.bam
+# => 4D_rep1.sorted.bam.bai が生成される
 ```
+
 
 
 ## Count estimation
-
-eXpressを使って、transcriptごとにカウント
+StringTieにかけて発現のカウントを行う。ここでは用意したGTFに基づいてgene単位およびtranscript単位でのカウントを行う。
 
 ```
-$ express -o express_outputs minimouse_mRNA.fa out.sam
-```
-(今回は練習のために、インプットのリード数を減らしているため、" WARNING: Not enough fragments" の警告が出るが、気にしない。)
+$ stringtie -e -B -p 4 -G genes.gtf -o count_4D_rep1.gtf 4D_rep1.sort.bam
 
-results.xprs が結果ファイル。中身を確認しよう。
+```
+* -e -Bを付けることで-Gで指定したgtfに記載のgene modelのみカウントし、後継解析に適するカウント情報を記載したgtfファイルが出力される。
+
