@@ -37,32 +37,33 @@ ex1 ディレクトリをつくり、以下の解析はその下で作業しよ�
 
 ### Reference sequence and annotation files
 
-''genome.fa'' の内容をless などで確認する。
+''genome.fa'', ''genes.gtf'' の内容をless などで確認する。
 
 ## Mapping
 
 ### Create index of reference
 
-  $ bowtie2-build reference.fasta  output_basename
+  $ hisat2-build reference.fasta  output_basename
 
 * reference.fasta : referenceのfastaファイル。今回の場合は minimouse_mRNA.fa（のパス）
 * output_basename : 生成するインデックスファイル群のbase nameを指定する。好きなbase nameを指定して良い。
 
 たとえば
 ```
-bowtie2-build minimouse_mRNA.fa myref
+hisat2-build genome.fa genome
 ```
 を実行すると、
 ```
-myref.1.bt2  myref.4.bt2
-myref.2.bt2  myref.rev.1.bt2
-myref.3.bt2  myref.rev.2.bt2
+genome.1.ht2
+genome.1.ht2
+genome.1.ht2
+genome.1.ht2
 ```
 の6つのファイルができる。
 
-### Run Bowtie2
+### Run hisat2
 
-bowtie2でマッピングしよう。
+hisat2でマッピングしよう。
 
 ```
 Usage: 
