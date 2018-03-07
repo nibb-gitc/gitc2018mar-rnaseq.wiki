@@ -87,7 +87,7 @@ e)	7-9カラム目の、ペアとなるフラグメントに関する情報が�
 
 行数はいずれも100009行で同じ。すなわち、リード対についての条件を変えてもデフォルトではすべての行が出力されるので、行数は変わらない。条件を満たすかどうかはフラグの値で表される。
 
-4) 2つのSAMファイルの違いを表示 `$ diff etec_bowtie2.sam etec_bowtie2_X200.sam | less -S`
+4) 2つのSAMファイルの違いを表示 <br>`$ diff etec_bowtie2.sam etec_bowtie2_X200.sam | less -S`
 
 diffコマンドで表示したetec_bowtie2.sam (以下defaultと呼ぶ)と、
 etec_bowtie2_X200.sam (以下X200と呼ぶ)とで異なる行について、一般的に以下のような特徴が観察される（若干の例外はある）。
