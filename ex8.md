@@ -37,8 +37,9 @@
 #### 4.	etec_bowtie2_sorted.bam から、samtools view -f を使ってペアが存在して両方ともがマップされていないリードを抽出して数を数えよ（与えるFLAG値がいくつになるのかを準備編テキスト99ページの表から考えよう）。
 
 #### 5.	以下のアライメントを表すCIGAR文字列を作成せよ。
-reference  ATGA-TGGTGTCGA
-read        ATGGGTGGAG--GA
+
+    reference  ATGA-TGGTGTCGA
+    read       ATGGGTGGAG--GA
 
 #### 6.	同じディレクトリにあるGTF形式のファイルsox6.gtfに関して、以下の問いにUNIXコマンドgrep, wc, sort, awkを用いて答えよ。
 1. トランスクリプトNM_001145811.1に関する行のみを抜き出し、sox6_tr1.gtfとして保存せよ。以下2)-4)はこのファイルを対象に調べよ。
@@ -107,13 +108,13 @@ etec_bowtie2_X200.sam (以下X200と呼ぶ)とで異なる行について、一�
 
 `$ samtools view -f 13 etec_bowtie2_sorted.bam | wc`
 
-ペアリードがあり(1)、自身がマップされていない(4)、相手もマップされていない(8)　フラグは合計13。 このビット全てが立っているフラグは全て含まれる。矛盾しないフラグは以下の2通り
+ペアリードがあり(1)、自身がマップされていない(4)、相手もマップされていない(8)　フラグは合計13。 このビット全てが立っているフラグ値を持つリードを検索する。数は380。なお、条件を満たすフラグはいろいろあるが、実際に出力される矛盾しないフラグは以下の2通り
 
-01001101 = 77
-PAIRED,UNMAP,MUNMAP,READ1
+    01001101 = 77
+    PAIRED,UNMAP,MUNMAP,READ1
 
-10001101 = 141
-PAIRED,UNMAP,MUNMAP,READ2
+    10001101 = 141
+    PAIRED,UNMAP,MUNMAP,READ2
 
 #### 5. <br>
 4M1I5M2D2M
