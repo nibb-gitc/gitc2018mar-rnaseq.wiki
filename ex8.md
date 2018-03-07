@@ -119,18 +119,17 @@ PAIRED,UNMAP,MUNMAP,READ2
 
 #### 6.
 1)
-$ grep 'NM_001145811\.1' sox6.gtf > sox6_tr1.gtf
+`$ grep 'NM_001145811\.1' sox6.gtf > sox6_tr1.gtf` <br>
 「.」は正規表現で「任意の１文字」を表すので、それを打ち消して「.」という文字のみにマッチさせるために「.」の前に\（バックスラッシュ）をつけている。ただし、この場合はつけなくても結果は変わらない。
 
 
-2) 15個
-$ grep exon sox6_tr1.gtf | wc
+2) 15個<br>
+`$ grep exon sox6_tr1.gtf | wc`
 
-3)
-$ sort -k 4,4nr sox6_tr1.gtf
+3)  `$ sort -k 4,4nr sox6_tr1.gtf`
 
-4) 2,403 bp
-$ awk '$3=="CDS"{sum+=($5-$4+1)} END{print sum}' sox6_tr1.gtf
+4) 2,403 bp<br>
+`$ awk '$3=="CDS"{sum+=($5-$4+1)} END{print sum}' sox6_tr1.gtf`
 
-5)  4種類
-$ awk '{print $16}' sox6.gtf | sort -u | wc
+5)  4種類<br>
+`$ awk '{print $16}' sox6.gtf | sort -u | wc`
