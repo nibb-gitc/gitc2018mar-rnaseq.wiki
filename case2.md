@@ -119,8 +119,8 @@ File > Load from File ...
 
 4. 適当にズームアップする。
 
-<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000661.png" width="320"> ＜山口さん、見栄えの良いところのスクリーンショットとってください。＞
-<img src="https://github.com/nibb-gitc/gitc2018mar-rnaseq/blob/master/WS_2012_002131.png" width="320">
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000661.png" width="320">
+
 
 
 
