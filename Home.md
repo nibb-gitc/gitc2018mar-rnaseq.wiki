@@ -23,7 +23,7 @@
 カラー版 PDF
 
 * [RNA-seq 入門 概論](https://github.com/nibb-gitc/gitc2018mar-rnaseq/blob/master/textbook/01_overview.pdf)
-* [NGS 基本フォーマットとツール 復習と補足]
+* [NGS 基本フォーマットとツール 復習と補足](https://github.com/nibb-gitc/gitc2018mar-rnaseq/blob/master/textbook/02_NGS_advanced.pdf)
 * [NGS 基本ツール：IGV]
 * [統計学入門]
 * [RNA-seq の解析パイプライン：基礎]
