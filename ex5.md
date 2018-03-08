@@ -56,6 +56,16 @@ h2     H  1295304    1.1412144
 h3     H  3526579    0.8747345
 ```
 
+Normalize効果の可視化
+```R
+> par(mfrow=c(1,2))
+> boxplot(log10(dat + 1))    # before normalization
+> boxplot(log10(cpm(D) + 1)) # after normalization
+
+```
+<img src="https://github.com/nibb-gitc/gitc2018mar-rnaseq/raw/master/images4wiki/ex5_boxplot_180308.png" width="300">
+
+
 
 ## DE testing
 
@@ -122,7 +132,7 @@ plotSmear(D)
 > de.names <- row.names(dat[decideTestsDGE(de.tagwise, p.value=0.05) !=0, ])
 > plotSmear(D, de.tags=de.names)
 ```
-<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/120311-plot9.png" width="300">
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/120311-plot9.png" width="600">
 
 ## Inspect DE result
 
