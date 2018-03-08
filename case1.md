@@ -3,7 +3,7 @@
 
 de novo assembly and differential expression analysis
 
-updated: March 3, 2017
+updated: March 8, 2018
 
 Copyright: Shuji Shigenobu <shige@nibb.ac.jp> (NIBB)
 
