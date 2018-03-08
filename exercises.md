@@ -6,9 +6,9 @@
 * [[ex2]] -- Transcript-based RNA-seq pipeline (mapping and counting)
 * [[ex1]] -- Genome-based RNA-seq pipeline (mapping and counting)
 * [[ex5]] -- edgeR (classic)
-* [[ex12]] -- edgeR (linear model)
+* [[ex12]] -- [advanced] edgeR (linear model)
 * [[ex6]] -- clustering and PCA
-* [[ex9]] -- (advanced) Trinityによる de novo assembly
+* [[ex9]] -- [advanced] Trinityによる de novo assembly
 * [[ex10]] -- Gene set analysis
 * [[ex11]] -- ErmineJ tutorial
 
