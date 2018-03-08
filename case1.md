@@ -349,6 +349,12 @@ $ blastx -query Trinity.fasta -db TAIR10.pep -num_threads 8 -max_target_seqs 1 \
 
 これらの、DE analysis, annotation data, をひとつのテーブルにまとめると、見やすく、またさらなる下流解析を行なうのにも便利である。その処理には簡単なプログラミングが必要である。今回は、compile_results.rb (Scriptsディレクトリに含まれる) を使って下さい。
 
+今回は、compile_results.rb　スクリプトの5行目を、ダウンロードしたアノテーションファイル名に合わせて以下のように書き換える必要があります。
+
+```
+gene_annotation_file = "TAIR10_functional_descriptions"
+```
+
 使い方
 
 ```
