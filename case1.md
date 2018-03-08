@@ -186,8 +186,33 @@ $ruby merge_express_result.rb D1 D2 D3 L1 L2 L3 > express_est_count_merged.txt
 以下、R環境で。
 
 ```R
-> dat <- read.delim("express_est_count_merged.txt", comment.char="#", row.name=1)
+> dat.tmp <- read.delim("express_est_count_merged.txt", comment.char="#", row.name=1)
 
+> head(dat.tmp)
+             D1 D2 D3 L1 L2 L3 length
+c0_g1_i1     18  7 16 20 12  7   1278
+c0_g1_i2      0  0  0  0  0  0    222
+c10000_g1_i1  1  2  2  2  2  2    433
+c10000_g2_i1  3  0  1  0  2  1    414
+c10001_g1_i1  0  1  0  0  0  0    206
+c10001_g2_i1  0  1  0  0  1  2    290
+```
+
+lengthカラムは邪魔なので除く。
+
+```R
+dat <- dat.tmp[-7]
+> head(dat)
+             D1 D2 D3 L1 L2 L3
+c0_g1_i1     18  7 16 20 12  7
+c0_g1_i2      0  0  0  0  0  0
+c10000_g1_i1  1  2  2  2  2  2
+c10000_g2_i1  3  0  1  0  2  1
+c10001_g1_i1  0  1  0  0  0  0
+c10001_g2_i1  0  1  0  0  1  2
+```
+
+```R
 (example of scatter plot)
 > plot(dat$D1 + 1, dat$D2+1, log="xy")
 
