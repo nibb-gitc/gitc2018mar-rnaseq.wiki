@@ -185,6 +185,7 @@ $ruby merge_express_result.rb D1 D2 D3 L1 L2 L3 > express_est_count_merged.txt
 以下、R環境で。
 
 ```R
+> library(edgeR)
 > dat.tmp <- read.delim("express_est_count_merged.txt", comment.char="#", row.name=1)
 
 > head(dat.tmp)
@@ -277,21 +278,21 @@ L3     L   349357    1.1868267
 
 ## Result evaluation
 
-有意に発現変動している遺伝子はいくつあるのか。例えば、Lで高発現し (logFC > 0)、FDR < 0.01 の遺伝子の数は、以下で求められる。
+有意に発現変動している遺伝子はいくつあるのか。例えば、LでDより２倍以上高発現し (logFC > log2(2))、FDR < 0.01 の遺伝子の数は、以下で求められる。
 
 ```R
-> sum(de.sorted$table$FDR<0.01 & de.sorted$table$logFC > 0)
+> sum(de.sorted$table$FDR<0.01 & de.sorted$table$logFC > log2(2))
 ```
 
-これに答えるためには、edgeRの command `decideTestsDGE`も便利。
+edgeRの command `decideTestsDGE`も便利。
 
 ```R
 使い方例
-> summary(decideTestsDGE(de, p.value=0.05))
-   [,1] 
--1    49
-0  25903
-1    269
+>summary(decideTestsDGE(de, p.value=0.01, lfc=1))
+         D+L
+Down     391
+NotSig 32361
+Up       702
 ```
 
 plotSmear (edgeRに含まれるMA描画ツール) でMA plotを描いてみよう。
