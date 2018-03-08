@@ -44,7 +44,7 @@ transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。イ
 ### Data set
 
 ```
-~/data/EX/practice2/
+~/data/EX/prac1/
 |-- Data
 |   |-- Trinity.fasta
 |   |-- blastx_results.txt
@@ -165,16 +165,18 @@ $ express -o D3 Trinity.fasta D3.sam
 
 ## Prepare count matrix
 
-このあとの解析がしやすいように、サンプルごとに別のファイルに記録されているeXpressのカウントデータを、ひとつのファイルにまとめる。edgeRは、FPKMでなくカウントデータを入力としなければいけない。各、results.xprsファイルの、est_counts カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプト`merge_express_results.rb`を使って欲しい。
+このあとの解析がしやすいように、サンプルごとに別のファイルに記録されているeXpressのカウントデータを、ひとつのファイルにまとめる。edgeRは、FPKMでなくカウントデータを入力としなければいけない。各、results.xprsファイルの、est_counts カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプト`merge_express_results.rb`を使って欲しい。スクリプトは、~/data/EX/prac1/Scripts/ にある。
 
-[merge_express_results.rb](https://github.com/nibb-gitc/gitc2016sep-rnaseq/blob/master/scripts/merge_express_results.rb)
+（注：軽微な修正があるので、最新版は、githubのレポジトリから取得してください。
+https://github.com/nibb-gitc/gitc2018mar-rnaseq/blob/master/scripts/merge_express_results.rb )
+
 
 ```
 (使い方)
 $ruby merge_express_result.rb dir1 dir2 dir3 ...
 
 (例)
-$ruby merge_express_result.rb D1 D2 D3 L1 L2 L3 > eXpress_est_count_merged.txt
+$ruby merge_express_result.rb D1 D2 D3 L1 L2 L3 > express_est_count_merged.txt
 ```
 
 ## Scatter plot
