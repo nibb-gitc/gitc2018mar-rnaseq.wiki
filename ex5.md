@@ -6,7 +6,7 @@ arab2.txt は、ex3,4でもあつかった、シロイヌナズナRNA-seqのデ�
 
 >Bacteria were grown in King’s B media and infiltrated into plants as previously described. Briefly, we used a syringe lacking a needle to infiltrate the abaxial side of leaves of six-week old Arabidopsis plants. Plants were infected with either the ∆hrcC mutant of Pseudomonas syringae pv. tomato DC3000 (PtoDC3000) or mock inoculated with 10 mM MgCl2 7 hpi. Each treatment was done as biological triplicates with each pair of replicates done at separate times and derived from independently grown plants and bacteria. -- Cumbie et al., 2011 PLOS ONE
 
-つまり、6 libraries (2 groups x 3 biological replicates) のデータ。すでにマッピング済みで遺伝子毎のリードカウントがタブ区切りテキストとして提供されている。
+つまり、6 libraries (2 groups x 3 biological replicates) のデータ。すでにマッピング済みで遺伝子毎のリードカウントがタブ区切りテキストとして提供されている。m1, m2, m3 が mock (control), h1, h2, h3 が　Pseudomonas感染。
 
 ## Import library
 
@@ -20,7 +20,7 @@ arab2.txt は、ex3,4でもあつかった、シロイヌナズナRNA-seqのデ�
 > dat <- read.delim("arab2.txt", row.names=1)
 ```
 
-2グループ、各3繰り返し実験、という実験デザインを定義する。
+2グループ、各3繰り返し実験、という実験デザインを定義する。（m1, m2, m3 が mock (control), h1, h2, h3 が　Pseudomonas感染。）
 
 ```R
 > grp <- c("M", "M", "M", "H", "H", "H")
