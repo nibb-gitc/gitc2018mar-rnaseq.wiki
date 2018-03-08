@@ -319,7 +319,7 @@ Trinityで得られたコンティグそれぞれがどのような遺伝子を�
 ダウンロード
 * ftp://ftp.arabidopsis.org/home/tair/Genes/TAIR10_genome_release/TAIR10_blastsets/TAIR10_pep_20110103_representative_gene_model_updated
 
-（このファイルは、~/data/EX/practice2/Data/ ディレクトリにもコピーしておきました）。
+（このファイルは、~/data/EX/prac1/Data/ ディレクトリにもコピーしておきました）。
 
 ダウンロードしたファイルを''TAIR10.pep''の名前に変更。
 
@@ -339,7 +339,7 @@ $ blastx -query Trinity.fasta -db TAIR10.pep -num_threads 8 -max_target_seqs 1 \
        -evalue 1.0e-8 -outfmt 6 > blastx_results.txt
 ```
 
-上の例では、トップヒットだけをテーブル形式で出力している。（参考のため結果ファイルをDataディレクトリに保存しておいた。）
+上の例では、トップヒットだけをテーブル形式で出力している。（計算には時間がかかるため、参考のため結果ファイルをDataディレクトリに保存しておいた。）
 
 ## Compile results
 
