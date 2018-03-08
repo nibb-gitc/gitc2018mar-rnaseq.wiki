@@ -63,7 +63,7 @@ Normalize効果の可視化
 > boxplot(log10(cpm(D) + 1)) # after normalization
 
 ```
-<img src="https://github.com/nibb-gitc/gitc2018mar-rnaseq/raw/master/images4wiki/ex5_boxplot_180308.png" width="300">
+<img src="https://github.com/nibb-gitc/gitc2018mar-rnaseq/raw/master/images4wiki/ex5_boxplot_180308.png" width="600">
 
 
 
