@@ -204,12 +204,15 @@ AT2G05070   5.396477  9.093835  2.557098e-77  8.592362e-74
 
 ## Links
 hisat2
+
 https://ccb.jhu.edu/software/hisat2/index.shtml
 
 stringtie
+
 http://www.ccb.jhu.edu/software/stringtie/
 
 edgeR
+
 http://bioconductor.org/packages/release/bioc/html/edgeR.html
 
 
