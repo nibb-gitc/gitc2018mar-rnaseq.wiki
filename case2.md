@@ -121,7 +121,7 @@ File > Load from File ...
 
 <img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000661.png" width="320">
 
-
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2018mar-rnaseq/images4wiki/WS_2012_002131.png" width="320">
 
 
 ## Counting with StringTie
