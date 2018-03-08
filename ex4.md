@@ -49,3 +49,14 @@ abline(h=0, col="blue", lty=2)
 <img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/150905-maplot.jpg" width="400">
 
 （練習）上の練習ではm1 vs m2 の比較のMAプロットを描画した。次にm1 vs h1 の比較をしてみよう。m1 vs m2 はbiological replicateであり、m1 vs h1 はコントロール実験とバクテリア接種実験の比較なので、後者の方がバラツキが大きいはずである。MAプロットでその差を確認しよう。
+
+（解答例）
+```R
+par(mfrow=c(1,2))
+plot(A, M, pch=16, cex=0.4, ylim=c(-8,8), main="MA plot (m1 vs m2)")
+
+A.m1h1 <- 1/2 * (log2(dat$m1 +1) + log2(dat$h1 + 1))
+M.m1h1 <- log2(dat$m1 +1) - log2(dat$h1 +1)
+plot(A.m1h1, M.m1h1, pch=16, cex=0.4, ylim=c(-8,8), main="MA plot (m1 vs h1)")
+
+```
