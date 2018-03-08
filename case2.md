@@ -210,5 +210,7 @@ AT2G05070   5.396477  9.093835  2.557098e-77  8.592362e-74
 
 論文情報
 
+Transcript-level expression analysis of RNA-seq experiments with HISAT, StringTie and Ballgown
+https://www.nature.com/articles/nprot.2016.095
 
 
