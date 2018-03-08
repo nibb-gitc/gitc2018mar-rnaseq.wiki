@@ -60,3 +60,5 @@ M.m1h1 <- log2(dat$m1 +1) - log2(dat$h1 +1)
 plot(A.m1h1, M.m1h1, pch=16, cex=0.4, ylim=c(-8,8), main="MA plot (m1 vs h1)")
 
 ```
+<img src="https://github.com/nibb-gitc/gitc2018mar-rnaseq/raw/master/images4wiki/ex4_180308.png" width="400">
+
