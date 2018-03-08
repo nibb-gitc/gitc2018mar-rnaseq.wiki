@@ -132,7 +132,7 @@ plotSmear(D)
 > de.names <- row.names(dat[decideTestsDGE(de.tagwise, p.value=0.05) !=0, ])
 > plotSmear(D, de.tags=de.names)
 ```
-<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/120311-plot9.png" width="600">
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/120311-plot9.png" width="400">
 
 ## Inspect DE result
 
