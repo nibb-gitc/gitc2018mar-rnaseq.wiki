@@ -16,4 +16,4 @@
 ## 実戦演習
 
 * [[case1]] -- transcript-based RNA-seq (Trinity/eXpress/edgeR workflow)
-* [[case2]] -- genome-based RNA-seq analysis (TopHat/Cufflinks workflow)
+* [[case2]] -- genome-based RNA-seq analysis (HISAT2/StringTie/edgeR workflow)
