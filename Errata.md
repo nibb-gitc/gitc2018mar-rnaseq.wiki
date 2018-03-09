@@ -11,5 +11,5 @@
 - 正：head(dat)
 
 #### 印刷教材 p94 「Inspect DE result」
-- 誤： >derab[(detab$logFC > log2(2) & datab$FDR < 0.05),]
-- 正： >derab[(detab$logFC > log2(5) & datab$FDR < 0.01),]
+- 誤： > detab[(detab$logFC > log2(2) & datab$FDR < 0.05),]
+- 正： > detab[(detab$logFC > log2(5) & datab$FDR < 0.01),]
