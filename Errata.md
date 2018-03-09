@@ -10,6 +10,8 @@
 - 誤：head(arab2)
 - 正：head(dat)
 
+## ex5
+
 #### 印刷教材 p94 「Inspect DE result」
 - 誤： > detab[(detab$logFC > log2(2) & datab$FDR < 0.05),]
 - 正： > detab[(detab$logFC > log2(5) & datab$FDR < 0.01),]
