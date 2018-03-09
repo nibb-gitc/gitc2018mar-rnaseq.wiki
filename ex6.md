@@ -10,7 +10,6 @@
 ```R
 library(colorspace)
 library(dendextend)
-library(dendextendRcpp)
 library(gplots)
 
 source("~/data/MS/multivariate_analysis_source.R")
