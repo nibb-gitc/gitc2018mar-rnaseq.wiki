@@ -148,7 +148,7 @@ example: fold-change > 10を抽出・カウント
 
 example: FC > 5 AND FDR < 0.01
 ```R
-> detab[(detab$logFC > log2(2)  & detab$FDR < 0.05), ]
+> detab[(detab$logFC > log2(5)  & detab$FDR < 0.01), ]
 ```
 
 edgeRに組み込まれている''decideTestDGE''関数も便利。
