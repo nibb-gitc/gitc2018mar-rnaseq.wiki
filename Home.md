@@ -70,7 +70,7 @@ NGS Informatics
 * [JBrowse] (http://jbrowse.org/)
 * [HISAT2] (https://ccb.jhu.edu/software/hisat2/index.shtml)
 * [StringTie] (http://www.ccb.jhu.edu/software/stringtie/)
-* [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
+* [Trinity]（https://github.com/trinityrnaseq/trinityrnaseq/wiki）
 
 R
 * [R home] (http://cran.r-project.org/)
