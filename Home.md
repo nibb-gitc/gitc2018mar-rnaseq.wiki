@@ -39,6 +39,10 @@
 
 * [[exercises]]
 
+### サンプルデータ
+
+* [サンプルデータ](http://www.nibb.ac.jp/cproom/gitc/)
+
 ### Errata
 
 * [[Errata]]
